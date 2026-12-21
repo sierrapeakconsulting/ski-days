@@ -3,10 +3,10 @@
 // and only a signed-in user can read or write.
 window.SKI_CONFIG = {
   // Supabase > Project Settings > API (or "Connect"): Project URL
-  supabaseUrl: "https://YOUR-PROJECT.supabase.co",
+  supabaseUrl: "https://pyowirhyqwpqfcylhldz.supabase.co",
 
   // Supabase > Project Settings > API Keys: the "publishable" key (or legacy "anon public" key)
-  supabaseKey: "YOUR-PUBLISHABLE-KEY",
+  supabaseKey: "sb_publishable_-KjQUdSwZJkznag93ZEsCA_zVGpz5YH",
 
   // The family, in the order they appear on screen
   people: ["Sarah", "Dave", "Terra", "Vander"],
