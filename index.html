@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ski Days</title>
+  <meta name="theme-color" content="#12355b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ski Days">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Sign-in screen (shown once; the phone remembers you after that) -->
+  <section id="loginView" class="view" hidden>
+    <div class="login-card">
+      <h1>Ski Days</h1>
+      <p class="muted">Sign in once on this phone.</p>
+      <form id="loginForm">
+        <label>Email <input id="email" type="email" autocomplete="username" required></label>
+        <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary" type="submit">Sign in</button>
+        <p id="loginMsg" class="msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main app -->
+  <section id="appView" class="view" hidden>
+    <header class="topbar">
+      <h1>Ski Days</h1>
+      <span id="syncBadge" class="badge" hidden></span>
+    </header>
+
+    <main>
+      <!-- LOG -->
+      <div id="tab-log" class="tab">
+        <div class="date-row">
+          <button id="prevDay" class="icon-btn" aria-label="Previous day">‹</button>
+          <label class="date-display">
+            <span id="dateLabel"></span>
+            <input id="dateInput" type="date" aria-label="Pick a date">
+          </label>
+          <button id="nextDay" class="icon-btn" aria-label="Next day">›</button>
+        </div>
+        <p id="dayNote" class="day-note"></p>
+
+        <div class="quick">
+          <button data-all="downhill" class="quick-btn dh">Everyone Downhill</button>
+          <button data-all="xc" class="quick-btn xc">Everyone XC</button>
+        </div>
+
+        <div id="peopleList" class="people"></div>
+
+        <h2 class="section">Where</h2>
+        <div id="resortList" class="chips"></div>
+        <div id="otherRow" hidden>
+          <input id="otherInput" class="text-in" type="text" placeholder="Resort name" autocomplete="off">
+        </div>
+
+        <h2 class="section">Notes</h2>
+        <button id="powderBtn" class="toggle" aria-pressed="false">❄️ Powder day</button>
+        <textarea id="noteInput" class="text-in" rows="2" placeholder="Note (optional)"></textarea>
+
+        <div class="save-bar">
+          <button id="saveBtn" class="primary big">Save</button>
+          <p id="saveMsg" class="msg" role="status"></p>
+        </div>
+      </div>
+
+      <!-- TALLY -->
+      <div id="tab-tally" class="tab" hidden>
+        <div class="seg seg-mode" role="group" aria-label="Tally by">
+          <button data-mode="season">Ski season</button>
+          <button data-mode="year">Calendar year</button>
+        </div>
+        <div class="date-row">
+          <button id="prevPeriod" class="icon-btn" aria-label="Previous period">‹</button>
+          <div class="date-display"><span id="periodLabel"></span></div>
+          <button id="nextPeriod" class="icon-btn" aria-label="Next period">›</button>
+        </div>
+        <table class="tally">
+          <thead><tr><th></th><th class="dh-text">Downhill</th><th class="xc-text">XC</th><th>Total</th></tr></thead>
+          <tbody id="tallyBody"></tbody>
+          <tfoot id="tallyFoot"></tfoot>
+        </table>
+        <table class="tally"><tbody id="extraBody"></tbody></table>
+        <h2 class="section">Days by resort</h2>
+        <table class="tally"><tbody id="resortBody"></tbody></table>
+        <button id="exportBtn" class="secondary">Download as spreadsheet (CSV)</button>
+      </div>
+
+      <!-- HISTORY -->
+      <div id="tab-history" class="tab" hidden>
+        <p class="muted small">Tap a day to edit it.</p>
+        <ul id="historyList" class="history"></ul>
+        <button id="refreshBtn" class="secondary">Refresh from database</button>
+        <button id="signOutBtn" class="secondary">Sign out</button>
+      </div>
+    </main>
+
+    <nav class="tabbar">
+      <button data-tab="log" class="active">Log</button>
+      <button data-tab="tally">Tally</button>
+      <button data-tab="history">History</button>
+    </nav>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
